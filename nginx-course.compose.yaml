@@ -1,0 +1,32 @@
+name: lpic2-nginx-course
+services:
+  backend-a: &backend
+    image: python:3.12-alpine
+    command: ["python", "-u", "/lab/backend.py"]
+    volumes:
+      - ./nginx-course-backend.py:/lab/backend.py:ro
+    environment:
+      INSTANCE_NAME: backend-a
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  backend-b:
+    <<: *backend
+    environment:
+      INSTANCE_NAME: backend-b
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      backend-a:
+        condition: service_healthy
+      backend-b:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./nginx-course.conf:/etc/nginx/conf.d/default.conf:ro
+      - response-cache:/var/cache/nginx/course
+volumes:
+  response-cache:
