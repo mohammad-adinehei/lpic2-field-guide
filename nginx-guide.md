@@ -2,6 +2,10 @@
 
 **In this section:** read an NGINX configuration, predict which virtual server and location will handle a request, serve static files, proxy traffic, verify TLS, and distinguish a proxy failure from an application failure.
 
+**New to NGINX?** Start with the [step-by-step course walkthrough](nginx-course-labs.md). Run each checkpoint before moving on: [first static site](nginx-course-labs.md#1-first-web-server), [reverse proxy](nginx-course-labs.md#2-reverse-proxy), [Docker Compose](nginx-course-labs.md#3-nginx-in-docker), [HTTPS](nginx-course-labs.md#4-https), [load balancing](nginx-course-labs.md#5-load-balancing), [cache and gzip](nginx-course-labs.md#6-cache-and-gzip), and [security and troubleshooting](nginx-course-labs.md#7-security-and-troubleshooting). The walkthrough includes expected responses, cleanup, and timestamped links to the video.
+
+**Docker example files:** [Compose stack](nginx-course.compose.yaml), [NGINX configuration](nginx-course.conf), and [test backend](nginx-course-backend.py).
+
 This chapter expands the NGINX part of [LPIC-2 objective 208.4](https://www.lpi.org/our-certifications/exam-201-202-objectives/). The exam objective centers on basic web serving and reverse proxying. TLS diagnosis, reproducible failure cases, and operational reload checks below are extra practice. Apache objectives 208.1 and 208.2 and Squid objective 208.3 remain separate; this is not a replacement for them.
 
 **Example files:** [standalone NGINX configuration](nginx-field-lab.conf) and [Python test backend](nginx-lab-backend.py).
